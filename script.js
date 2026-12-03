@@ -377,9 +377,8 @@
 
   if (typedRoleEl && !prefersReducedMotion) {
     const roles = [
-      "Full-Stack Developer",
-      "Machine Learning Developer",
       "Computer Science Student",
+      "Full-Stack Developer",
       "Python & JavaScript Builder"
     ];
     let roleIdx = 0;
