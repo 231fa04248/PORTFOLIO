@@ -94,20 +94,49 @@
   });
 
   /* ========================================================================
-     Skill Category Filtering
+     Skill Category Filtering & Skill Tag Stagger
      ======================================================================== */
   const filterButtons = document.querySelectorAll(".filter-btn");
   const skillCards = document.querySelectorAll(".skill-card");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  skillCards.forEach((card) => {
+    card.querySelectorAll(".tag").forEach((tag, idx) => {
+      tag.style.setProperty("--tag-i", String(idx));
+    });
+    card.addEventListener("transitionend", (e) => {
+      if (e.target === card && e.propertyName === "transform") {
+        card.classList.add("is-settled");
+      }
+    });
+    card.addEventListener("animationend", (e) => {
+      if (e.animationName === "skillFilterIn") {
+        card.classList.remove("is-filter-enter");
+        card.classList.add("is-settled");
+      }
+    });
+  });
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const filter = btn.getAttribute("data-filter");
       filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
 
+      let visibleIndex = 0;
       skillCards.forEach((card) => {
         const category = card.getAttribute("data-category");
         const visible = filter === "all" || category === filter;
         card.classList.toggle("is-hidden", !visible);
+        card.classList.remove("is-filter-enter");
+
+        if (visible) {
+          card.style.setProperty("--filter-i", String(visibleIndex));
+          visibleIndex += 1;
+          if (!prefersReducedMotion) {
+            void card.offsetWidth;
+            card.classList.add("is-filter-enter");
+          }
+        }
       });
     });
   });
@@ -373,14 +402,13 @@
   const revealEls = document.querySelectorAll(".reveal");
   const navLinks = document.querySelectorAll(".nav-links a");
   const sections = document.querySelectorAll("main section[id]");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (typedRoleEl && !prefersReducedMotion) {
     const roles = [
       "Computer Science Student",
+      "Full-Stack Developer",
       "Machine Learning Developer",
-      "Deep Learning Developer",
-      "Full-Stack Developer"
+      "Deep Learning Developer"
     ];
     let roleIdx = 0;
     let charIdx = roles[0].length;

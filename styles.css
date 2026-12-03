@@ -699,18 +699,20 @@ button {
   color: var(--text-muted);
   font-size: 0.82rem;
   font-weight: 500;
-  transition: all var(--transition);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .filter-btn:hover {
   color: var(--text);
   border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
 .filter-btn.active {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent-text);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
 }
 
 .skills-grid {
@@ -727,17 +729,51 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  transition: all var(--transition);
+  overflow: hidden;
+  transition:
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition);
 }
 
-.skill-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-strong);
+.skill-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.skill-card:hover,
+.reveal.is-visible .skill-card.stagger-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(16, 185, 129, 0.45);
   background: var(--bg-card-hover);
+  box-shadow: var(--shadow-md), 0 0 24px rgba(16, 185, 129, 0.12);
+}
+
+.skill-card:hover::before {
+  transform: scaleX(1);
 }
 
 .skill-card.is-hidden {
   display: none;
+}
+
+.skill-card.is-filter-enter {
+  animation: skillFilterIn 420ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--filter-i, 0) * 65ms) backwards;
+}
+
+.reveal.is-visible .skill-card.stagger-item.is-settled {
+  transition-duration: 240ms;
+  transition-delay: 0ms;
 }
 
 .skill-card-head {
@@ -753,11 +789,21 @@ button {
   height: 36px;
   border-radius: 9px;
   background: var(--accent-soft);
+  border: 1px solid rgba(16, 185, 129, 0.25);
   color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 700;
   flex-shrink: 0;
+  animation: iconPulse 3.6s ease-in-out calc(var(--stagger, 0) * 350ms) infinite;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.skill-card:hover .skill-icon {
+  animation: none;
+  transform: scale(1.12) rotate(-5deg);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
 }
 
 .skill-card h3 {
@@ -784,6 +830,32 @@ button {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--text-muted);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color var(--transition),
+    background-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+}
+
+.skills-grid:not(.is-visible) .skill-card .tag {
+  opacity: 0;
+}
+
+.skills-grid.is-visible .skill-card .tag {
+  animation: tagWaveIn 380ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 0) * 75ms + var(--tag-i, 0) * 40ms + 110ms) backwards;
+}
+
+.skill-card.is-filter-enter .tag {
+  animation: tagWaveIn 360ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--filter-i, 0) * 60ms + var(--tag-i, 0) * 35ms + 70ms) backwards;
+}
+
+.skills-grid.is-visible .skill-card .tag:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.14);
 }
 
 .tag-accent {
@@ -1773,6 +1845,27 @@ button {
   50% { opacity: 1; transform: translateX(3px); }
 }
 
+@keyframes skillFilterIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tagWaveIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+  }
+}
+
 @keyframes lineGrow {
   from { transform: scaleX(0); opacity: 0; }
   to { transform: scaleX(1); opacity: 1; }
@@ -1816,7 +1909,8 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal,
-  .stagger-item {
+  .stagger-item,
+  .skills-grid:not(.is-visible) .skill-card .tag {
     opacity: 1;
     transform: none;
     transition: none;
