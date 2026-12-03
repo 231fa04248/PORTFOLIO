@@ -297,7 +297,7 @@
       pipeline: ["SQLite Auth (users.db)", "MRI Upload (JPG/PNG)", "ResNet50 (6,400 MRIs)", "4-Stage Chart & Dashboard"],
       highlights: [
         "Trained and evaluated across 6,400 MRI scans organized into train/test splits covering 4 stages: NonDemented, VeryMildDemented, MildDemented, and ModerateDemented.",
-        "Engineered a modular project structure: trainfinal.py and utils.py for model training and evaluation, exporting trained weights (alzheimer_best.pth, alzheimer_model.h5) and diagnostic plots (accuracy.png, loss.png, confusion_matrix.png).",
+        "Engineered a modular project structure using trainfinal.py and utils.py for model training and evaluation, exporting trained weights (alzheimer_best.pth, alzheimer_model.h5) and diagnostic plots (accuracy.png, loss.png, confusion_matrix.png).",
         "Built a wide-layout Streamlit web app (app.py) with SQLite (users.db) user registration/login, st.session_state access control, and multi-page navigation (Home, Prediction, Dashboard, Logout).",
         "Implemented drag-and-drop MRI upload (JPG, PNG, JPEG up to 200 MB) returning predicted dementia stage, confidence score, and a 4-class probability distribution bar chart.",
         "Added an Evaluation Dashboard displaying model loss curves and a 4-class confusion matrix heatmap, while maintaining 114 ms average inference latency per image on CPU."
@@ -311,7 +311,7 @@
       ]
     },
     skillassess: {
-      meta: "2026 · Full Stack Developer",
+      meta: "2026 · Full-Stack Developer",
       title: "Skill Assess: Secure Digital Exam Portal with AI Proctoring",
       summary:
         "Full-stack, role-based examination platform (React 18, Node.js, Express.js, MongoDB/Mongoose, Electron) managing the complete digital assessment lifecycle—from OTP registration and secure-browser lockdown to AI proctoring, automated coding grading, analytics, and an AI Practice Lab.",
@@ -319,9 +319,9 @@
       highlights: [
         "Authentication & 3-Role RBAC: Built email OTP registration, bcrypt password hashing, JWT stateless verification (authenticateToken & authorizeRoles middleware), React ProtectedRoute guards, and admin-controlled faculty account approval (pending/approved/rejected).",
         "Exam & Question Engine: Supports MCQ, Coding, and Mixed exams with scheduling, duplicate-attempt prevention, and bulk document-based question import (POST /import via multer).",
-        "Electron Secure Browser & Lockdown: Implemented desktop exam wrapper with preload bridge communication, exam mode toggling, fullscreen enforcement, focus-lock, right-click/copy-paste blocking, and restricted keyboard shortcuts.",
-        "Real-Time AI Proctoring & Risk Scoring: Combined visibilitychange tab-switch & window-blur listeners with TensorFlow.js (BlazeFace for single/multiple-face checks and Coco-SSD for mobile phone detection), feeding live warnings and a 0–100 Risk Score (Low/Medium/High).",
-        "Coding Evaluation & Analytics: Executes Python and JavaScript candidate code against hidden testcases on the server (stored as CodingSubmission with ProctoringSummary), alongside Score-vs-Risk trend charts, top-risk attempt tracking, and plagiarism match analysis.",
+        "Electron Secure Browser & Lockdown: Implemented a desktop exam wrapper with preload bridge communication, exam mode toggling, fullscreen enforcement, focus lock, right-click/copy-paste blocking, and restricted keyboard shortcuts.",
+        "Real-Time AI Proctoring & Risk Scoring: Combined visibilitychange tab-switch & window-blur listeners with TensorFlow.js (BlazeFace for single/multiple-face checks and Coco-SSD for mobile phone detection) to generate live warnings and a 0–100 Risk Score (Low/Medium/High).",
+        "Coding Evaluation & Analytics: Executes Python and JavaScript candidate code against hidden test cases on the server (stored as CodingSubmission with ProctoringSummary), alongside Score-vs-Risk trend charts, top-risk attempt tracking, and plagiarism match analysis.",
         "AI Practice Lab & QA Verification: Integrated local Ollama API (or OpenAI Responses API) for topic study guides and practice quizzes isolated from official records; verified across 22 formal test cases (AUTH-01–07, EXAM-01–05, QST-01–05, SEC-01–05)."
       ],
       stack: [
