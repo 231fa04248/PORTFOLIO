@@ -366,60 +366,6 @@
   });
 
   /* ========================================================================
-     Contact Composer (Honest Mailto + Draft Copy)
-     ======================================================================== */
-  const contactForm = document.getElementById("contact-form");
-  const copyDraftBtn = document.getElementById("copy-draft-btn");
-  const formFeedback = document.getElementById("form-feedback");
-
-  function getValidatedDraft() {
-    const name = document.getElementById("sender-name").value.trim();
-    const email = document.getElementById("sender-email").value.trim();
-    const message = document.getElementById("sender-message").value.trim();
-
-    if (!name || !email || !message) {
-      formFeedback.textContent = "Please fill in your name, email, and message.";
-      return null;
-    }
-
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!emailValid) {
-      formFeedback.textContent = "Please enter a valid email address.";
-      return null;
-    }
-
-    return { name, email, message };
-  }
-
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const draft = getValidatedDraft();
-      if (!draft) return;
-
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${draft.name}`);
-      const body = encodeURIComponent(
-        `From: ${draft.name} (${draft.email})\n\n${draft.message}`
-      );
-      formFeedback.textContent = "Opening your default mail client...";
-      window.location.href = `mailto:adityanaga86@gmail.com?subject=${subject}&body=${body}`;
-    });
-  }
-
-  if (copyDraftBtn) {
-    copyDraftBtn.addEventListener("click", async () => {
-      const draft = getValidatedDraft();
-      if (!draft) return;
-      const formatted = `To: adityanaga86@gmail.com\nSubject: Portfolio Inquiry from ${draft.name}\nReply-To: ${draft.email}\n\n${draft.message}`;
-      const ok = await copyText(formatted);
-      formFeedback.textContent = ok
-        ? "Message draft copied to clipboard!"
-        : "Unable to copy automatically — please copy manually.";
-      if (ok) showToast("Email draft copied to clipboard");
-    });
-  }
-
-  /* ========================================================================
      Scroll Reveal & Nav Spy
      ======================================================================== */
   const revealEls = document.querySelectorAll(".reveal");
