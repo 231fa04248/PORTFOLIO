@@ -742,7 +742,7 @@ button {
 }
 
 .skill-card.is-visible {
-  animation: skillCardOneByOne 580ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--appear-i, 0) * 300ms) backwards;
+  animation: skillCardOneByOne 500ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--appear-i, 0) * 180ms) backwards;
 }
 
 .skill-card::before {
@@ -757,6 +757,11 @@ button {
   transform-origin: left center;
   transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
+}
+
+.skill-card.is-card-typing {
+  border-color: rgba(16, 185, 129, 0.36);
+  box-shadow: var(--shadow-sm), 0 0 18px rgba(16, 185, 129, 0.08);
 }
 
 .skill-card:hover {
