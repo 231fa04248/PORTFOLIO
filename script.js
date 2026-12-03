@@ -112,8 +112,7 @@
     card.dataset.typeToken = String(Number(card.dataset.typeToken || "0") + 1);
   }
 
-  function resetSkillTags(card, showAll) {
-    cancelSkillTyping(card);
+  function setCardTagsState(card, showAll) {
     card.querySelectorAll(".tag").forEach((tag) => {
       const fullText = tag.dataset.fullText || tag.textContent.trim();
       tag.classList.remove("is-tag-waiting", "is-tag-typing", "is-tag-typed");
@@ -127,12 +126,18 @@
     });
   }
 
+  function resetSkillTags(card, showAll) {
+    cancelSkillTyping(card);
+    setCardTagsState(card, showAll);
+  }
+
   function startSkillTyping(card, delayMs = 220) {
     if (prefersReducedMotion) {
       resetSkillTags(card, true);
       return;
     }
 
+    const tagList = card.querySelector(".tag-list");
     resetSkillTags(card, false);
     const token = card.dataset.typeToken;
     const tags = Array.from(card.querySelectorAll(".tag"));
@@ -147,6 +152,20 @@
         fn();
       }, ms);
       skillTypeTimers.set(card, id);
+    };
+
+    const restartCycle = () => {
+      if (card.matches(":hover")) {
+        schedule(restartCycle, 300);
+        return;
+      }
+      if (tagList && tagList.offsetHeight > 0) {
+        tagList.style.minHeight = `${tagList.offsetHeight}px`;
+      }
+      setCardTagsState(card, false);
+      tagIdx = 0;
+      charIdx = 0;
+      schedule(stepType, 350);
     };
 
     const stepType = () => {
@@ -171,6 +190,9 @@
         charIdx = 0;
         if (tagIdx < tags.length) {
           schedule(stepType, 280);
+        } else {
+          if (tagList) tagList.style.minHeight = "";
+          schedule(restartCycle, 2200);
         }
       }
     };
