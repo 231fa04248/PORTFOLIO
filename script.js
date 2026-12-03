@@ -100,14 +100,95 @@
   const skillsGrid = document.getElementById("skills-grid");
   const skillCards = document.querySelectorAll(".skill-card");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const skillTypeTimers = new WeakMap();
   let skillsCardObserver = null;
+
+  function cancelSkillTyping(card) {
+    const timer = skillTypeTimers.get(card);
+    if (timer) {
+      clearTimeout(timer);
+      skillTypeTimers.delete(card);
+    }
+    card.dataset.typeToken = String(Number(card.dataset.typeToken || "0") + 1);
+  }
+
+  function resetSkillTags(card, showAll) {
+    cancelSkillTyping(card);
+    card.querySelectorAll(".tag").forEach((tag) => {
+      const fullText = tag.dataset.fullText || tag.textContent.trim();
+      tag.classList.remove("is-tag-waiting", "is-tag-typing", "is-tag-typed");
+      if (showAll) {
+        tag.textContent = fullText;
+        tag.classList.add("is-tag-typed");
+      } else {
+        tag.textContent = "";
+        tag.classList.add("is-tag-waiting");
+      }
+    });
+  }
+
+  function startSkillTyping(card, delayMs = 220) {
+    if (prefersReducedMotion) {
+      resetSkillTags(card, true);
+      return;
+    }
+
+    resetSkillTags(card, false);
+    const token = card.dataset.typeToken;
+    const tags = Array.from(card.querySelectorAll(".tag"));
+    if (!tags.length) return;
+
+    let tagIdx = 0;
+    let charIdx = 0;
+
+    const schedule = (fn, ms) => {
+      const id = setTimeout(() => {
+        if (card.dataset.typeToken !== token) return;
+        fn();
+      }, ms);
+      skillTypeTimers.set(card, id);
+    };
+
+    const stepType = () => {
+      if (tagIdx >= tags.length) return;
+      const tag = tags[tagIdx];
+      const fullText = tag.dataset.fullText || "";
+
+      if (charIdx === 0) {
+        tag.classList.remove("is-tag-waiting", "is-tag-typed");
+        tag.classList.add("is-tag-typing");
+      }
+
+      if (charIdx < fullText.length) {
+        charIdx += 1;
+        tag.textContent = fullText.slice(0, charIdx);
+        const charDelay = fullText.length > 14 ? 26 : 42;
+        schedule(stepType, charDelay);
+      } else {
+        tag.classList.remove("is-tag-typing");
+        tag.classList.add("is-tag-typed");
+        tagIdx += 1;
+        charIdx = 0;
+        if (tagIdx < tags.length) {
+          schedule(stepType, 120);
+        }
+      }
+    };
+
+    schedule(stepType, delayMs);
+  }
 
   skillCards.forEach((card, cardIdx) => {
     card.dataset.cardIdx = String(cardIdx);
     card.style.setProperty("--appear-i", String(cardIdx));
-    card.querySelectorAll(".tag").forEach((tag, idx) => {
-      tag.style.setProperty("--tag-i", String(idx));
+    card.querySelectorAll(".tag").forEach((tag) => {
+      const fullText = tag.textContent.trim();
+      tag.dataset.fullText = fullText;
+      tag.setAttribute("aria-label", fullText);
     });
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+      resetSkillTags(card, false);
+    }
   });
 
   filterButtons.forEach((btn) => {
@@ -126,9 +207,13 @@
 
         if (visible) {
           card.style.setProperty("--appear-i", String(visibleIndex));
+          const delayMs = 180 + visibleIndex * 180;
           visibleIndex += 1;
           if (!prefersReducedMotion) void card.offsetWidth;
           card.classList.add("is-visible");
+          startSkillTyping(card, delayMs);
+        } else {
+          resetSkillTags(card, true);
         }
       });
     });
@@ -518,6 +603,7 @@
             visibleBatch.forEach((entry, batchIdx) => {
               entry.target.style.setProperty("--appear-i", String(batchIdx));
               entry.target.classList.add("is-visible");
+              startSkillTyping(entry.target, 220 + batchIdx * 220);
               skillsCardObserver.unobserve(entry.target);
             });
           },

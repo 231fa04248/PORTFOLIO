@@ -811,10 +811,12 @@ button {
   color: var(--text-muted);
 }
 
-.tag-list {
+.skill-card .tag-list {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 0.45rem;
+  min-height: 4.1rem;
   margin-top: auto;
 }
 
@@ -834,16 +836,30 @@ button {
     box-shadow var(--transition);
 }
 
-.skill-card:not(.is-visible) .tag {
-  opacity: 0;
+.skill-card .tag.is-tag-waiting {
+  display: none;
 }
 
-.skill-card.is-visible .tag {
-  animation: tagWaveIn 380ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--appear-i, 0) * 220ms + var(--tag-i, 0) * 150ms + 220ms) backwards;
+.skill-card .tag.is-tag-typing {
+  display: inline-flex;
+  align-items: center;
+  border-color: rgba(16, 185, 129, 0.48);
+  color: var(--text);
+  animation: tagWaveIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.skill-card .tag.is-tag-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 0.22rem;
+  background: var(--accent);
+  animation: cursorBlink 750ms steps(2, start) infinite;
 }
 
 .tag:hover,
-.skill-card.is-visible .tag:hover {
+.skill-card .tag:hover {
   transform: translateY(-2px) scale(1.04);
   border-color: var(--accent);
   background: var(--accent-soft);
@@ -1847,9 +1863,8 @@ button {
 }
 
 @keyframes tagWaveIn {
-  0% { opacity: 0; transform: translateY(14px) scale(0.76); }
-  65% { opacity: 1; transform: translateY(-2px) scale(1.05); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(6px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes lineGrow {
@@ -1892,7 +1907,8 @@ button {
   .reveal,
   .stagger-item,
   .skill-card:not(.is-visible),
-  .skill-card:not(.is-visible) .tag {
+  .skill-card .tag.is-tag-waiting {
+    display: inline-flex;
     opacity: 1;
     transform: none;
     transition: none;
