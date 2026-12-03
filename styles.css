@@ -407,32 +407,13 @@ button {
 
 .hero-greeting {
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   font-family: var(--font-mono);
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--accent-text);
   margin-bottom: 0.75rem;
-}
-
-.greeting-sep {
-  color: var(--text-dim);
-}
-
-.typed-role {
-  color: var(--accent-2);
-  font-weight: 600;
-}
-
-.typed-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1.05em;
-  background: var(--accent);
-  vertical-align: -0.15em;
-  animation: cursorBlink 900ms steps(2, start) infinite;
 }
 
 .hero-greeting::before {
@@ -445,8 +426,32 @@ button {
   animation: lineGrow 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.hero-role-line {
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  margin-bottom: 1rem;
+}
+
+.typed-role {
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.typed-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 0.18rem;
+  background: var(--accent);
+  animation: cursorBlink 900ms steps(2, start) infinite;
+}
+
 .hero-content .hero-greeting,
 .hero-content .hero-title,
+.hero-content .hero-role-line,
 .hero-content .hero-subtitle,
 .hero-content .hero-ctas {
   animation: heroRise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -454,14 +459,15 @@ button {
 
 .hero-content .hero-greeting { animation-delay: 40ms; }
 .hero-content .hero-title { animation-delay: 130ms; }
-.hero-content .hero-subtitle { animation-delay: 220ms; }
-.hero-content .hero-ctas { animation-delay: 310ms; }
+.hero-content .hero-role-line { animation-delay: 210ms; }
+.hero-content .hero-subtitle { animation-delay: 290ms; }
+.hero-content .hero-ctas { animation-delay: 370ms; }
 
 .hero-title {
   font-size: clamp(2.35rem, 5vw, 3.8rem);
   font-weight: 700;
   line-height: 1.07;
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.7rem;
 }
 
 .accent-gradient {
