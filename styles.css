@@ -432,7 +432,7 @@ button {
   min-height: 1.75rem;
   font-family: var(--font-mono);
   font-size: clamp(1rem, 1.8vw, 1.15rem);
-  margin-bottom: 1rem;
+  margin-bottom: 1.55rem;
 }
 
 .typed-role {
@@ -452,7 +452,6 @@ button {
 .hero-content .hero-greeting,
 .hero-content .hero-title,
 .hero-content .hero-role-line,
-.hero-content .hero-subtitle,
 .hero-content .hero-ctas {
   animation: heroRise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -460,8 +459,7 @@ button {
 .hero-content .hero-greeting { animation-delay: 40ms; }
 .hero-content .hero-title { animation-delay: 130ms; }
 .hero-content .hero-role-line { animation-delay: 210ms; }
-.hero-content .hero-subtitle { animation-delay: 290ms; }
-.hero-content .hero-ctas { animation-delay: 370ms; }
+.hero-content .hero-ctas { animation-delay: 290ms; }
 
 .hero-title {
   font-size: clamp(2.35rem, 5vw, 3.8rem);
@@ -477,18 +475,6 @@ button {
   background-clip: text;
   color: transparent;
   animation: gradientShift 8s ease-in-out infinite;
-}
-
-.hero-subtitle {
-  font-size: 1.08rem;
-  color: var(--text-muted);
-  max-width: 56ch;
-  margin-bottom: 1.75rem;
-}
-
-.hero-subtitle strong {
-  color: var(--text);
-  font-weight: 600;
 }
 
 .hero-ctas {
