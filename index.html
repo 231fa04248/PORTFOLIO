@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ganimisetty Naga Aditya — Software &amp; ML Developer Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Ganimisetty Naga Aditya — Computer Science student skilled in Python, JavaScript, full-stack web development, SQL, MongoDB, and Machine Learning."
+  />
+  <meta property="og:title" content="Ganimisetty Naga Aditya — Portfolio" />
+  <meta
+    property="og:description"
+    content="B.Tech CSE student | Full-Stack Web Development &amp; Machine Learning Projects (Alzheimer's Detection System, Skill Assess AI Proctoring Portal)."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Ambient subtle grid & glow background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Ganimisetty Naga Aditya Home">
+        <span class="brand-mark" aria-hidden="true">NA</span>
+        <span class="brand-text">Naga Aditya</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm"
+          id="open-resume-btn"
+          aria-label="Open Printable Resume"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Resume</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#education" class="mobile-nav-link">Education</a>
+        <a href="#certifications" class="mobile-nav-link">Certifications</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="hero-greeting">Hello, I’m</p>
+
+          <h1 class="hero-title">
+            Ganimisetty<br />
+            <span class="accent-gradient">Naga Aditya</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Computer Science undergraduate building practical
+            <strong>Full-Stack Web Applications</strong> and
+            <strong>Machine Learning Systems</strong> — grounded in Python, JavaScript, SQL, MongoDB, and Data Structures &amp; Algorithms.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <button type="button" class="btn btn-ghost" id="hero-resume-btn">
+              Printable Resume
+            </button>
+          </div>
+
+          <div class="hero-links" aria-label="Quick Contact and Social Links">
+            <a href="https://github.com/231fa04248" target="_blank" rel="noopener noreferrer" class="chip-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-1.95c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+              <span>github.com/231fa04248</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/ganimisetty-naga-aditya-84a8952ba/" target="_blank" rel="noopener noreferrer" class="chip-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4.98 3.5a2.49 2.49 0 1 0 0 4.98 2.49 2.49 0 0 0 0-4.98zM3 8.98h3.96V21H3V8.98zm6.45 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.07V21h-3.96v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.97V21H9.45V8.98z"/>
+              </svg>
+              <span>linkedin.com/in/ganimisetty-naga-aditya-84a8952ba</span>
+            </a>
+
+            <button
+              type="button"
+              class="chip-link copy-trigger"
+              data-copy="adityanaga86@gmail.com"
+              aria-label="Copy email address adityanaga86@gmail.com"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>adityanaga86@gmail.com</span>
+            </button>
+
+            <button
+              type="button"
+              class="chip-link copy-trigger"
+              data-copy="6309854728"
+              aria-label="Copy phone number 6309854728"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>6309854728</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Developer Spec Terminal -->
+        <aside class="hero-card reveal" aria-label="Developer Profile Inspector">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="terminal-tabs" role="tablist" aria-label="Profile Specs">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="profile">profile.json</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="highlights">metrics.log</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="workflow">workflow.md</button>
+            </div>
+          </div>
+
+          <div class="terminal-body">
+            <div class="tab-panel active" id="tab-profile" role="tabpanel">
+<pre><code><span class="tok-brace">{</span>
+  <span class="tok-key">"name"</span>: <span class="tok-str">"Ganimisetty Naga Aditya"</span>,
+  <span class="tok-key">"degree"</span>: <span class="tok-str">"B.Tech in Computer Science &amp; Engineering"</span>,
+  <span class="tok-key">"cgpa"</span>: <span class="tok-num">8.2</span>,
+  <span class="tok-key">"languages"</span>: [<span class="tok-str">"Python"</span>, <span class="tok-str">"JavaScript"</span>, <span class="tok-str">"C"</span>, <span class="tok-str">"SQL"</span>],
+  <span class="tok-key">"stacks"</span>: [<span class="tok-str">"MERN"</span>, <span class="tok-str">"Electron"</span>, <span class="tok-str">"Streamlit"</span>, <span class="tok-str">"TensorFlow"</span>, <span class="tok-str">"PyTorch"</span>],
+  <span class="tok-key">"databases"</span>: [<span class="tok-str">"MongoDB"</span>, <span class="tok-str">"MySQL"</span>, <span class="tok-str">"SQLite"</span>],
+  <span class="tok-key">"focus"</span>: [
+    <span class="tok-str">"Software Development"</span>,
+    <span class="tok-str">"Problem Solving (DSA)"</span>,
+    <span class="tok-str">"Teamwork"</span>
+  ]
+<span class="tok-brace">}</span></code></pre>
+            </div>
+
+            <div class="tab-panel" id="tab-highlights" role="tabpanel" hidden>
+              <div class="metric-rows">
+                <div class="metric-row">
+                  <span class="metric-label">MRI Inference Speed (CPU)</span>
+                  <span class="metric-val">114 ms / image</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Alzheimer's Dataset Size</span>
+                  <span class="metric-val">6,400 MRIs (4 Stages)</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">DSA Problems Solved</span>
+                  <span class="metric-val">70+ (Arrays, Trees, Graphs)</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">B.Tech CSE CGPA</span>
+                  <span class="metric-val">8.2 / 10</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">Intermediate (MPC)</span>
+                  <span class="metric-val">97.4%</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label">SSC Score</span>
+                  <span class="metric-val">96.8%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="tab-workflow" role="tabpanel" hidden>
+              <ul class="workflow-list">
+                <li>
+                  <strong>AI-Assisted Engineering:</strong> Experienced using Codex and GitHub Copilot for rapid prototyping, code assistance, and systematic debugging.
+                </li>
+                <li>
+                  <strong>Version Control &amp; Tooling:</strong> Git, GitHub, VS Code, Excel, and Power BI for structured collaboration and data analysis.
+                </li>
+                <li>
+                  <strong>Core Foundations:</strong> Data Structures &amp; Algorithms (DSA), DBMS, RESTful API design, and end-to-end academic full-stack delivery.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About / Professional Summary -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-panel reveal">
+          <div class="section-heading">
+            <span class="eyebrow">01 / Professional Summary</span>
+            <h2>Bridging Full-Stack Engineering &amp; Applied Machine Learning</h2>
+          </div>
+          <div class="about-grid">
+            <p class="about-copy">
+              I am a Computer Science student at Vignan’s Foundation for Science, Technology and Research, skilled in
+              <strong>Python, JavaScript, SQL, MongoDB, and Excel</strong>. Through hands-on academic projects, I have built a strong foundation in
+              <strong>Data Structures and Algorithms (DSA), DBMS, Git, GitHub, and full-stack web development</strong>.
+            </p>
+            <p class="about-copy">
+              Beyond traditional development, I actively integrate modern AI coding tools such as
+              <strong>Codex and GitHub Copilot</strong> into my workflow for coding assistance and debugging. I am passionate about
+              <strong>software development, algorithmic problem-solving, and collaborative teamwork</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-heading">
+            <span class="eyebrow">02 / Technical Skills</span>
+            <h2>Tools, Languages &amp; Stack</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter skills by category">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="languages">Languages</button>
+            <button type="button" class="filter-btn" data-filter="web">Web &amp; Full-Stack</button>
+            <button type="button" class="filter-btn" data-filter="ml">ML &amp; AI</button>
+            <button type="button" class="filter-btn" data-filter="databases">Databases</button>
+            <button type="button" class="filter-btn" data-filter="tools">Tools &amp; Platforms</button>
+          </div>
+        </div>
+
+        <div class="skills-grid reveal" id="skills-grid">
+          <article class="skill-card" data-category="languages">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">{ }</span>
+              <h3>Programming Languages</h3>
+            </div>
+            <p class="skill-desc">Core languages for problem-solving, backend logic, and algorithmic coding.</p>
+            <div class="tag-list">
+              <span class="tag tag-accent">Python</span>
+              <span class="tag tag-accent">JavaScript</span>
+              <span class="tag">C</span>
+              <span class="tag">SQL</span>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="web">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
+              <h3>Web &amp; Full-Stack</h3>
+            </div>
+            <p class="skill-desc">Frontend interfaces, RESTful APIs, desktop exam lockdown, and interactive data apps.</p>
+            <div class="tag-list">
+              <span class="tag tag-accent">React.js</span>
+              <span class="tag tag-accent">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">Electron</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Streamlit</span>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="ml">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">AI</span>
+              <h3>Machine Learning &amp; CV</h3>
+            </div>
+            <p class="skill-desc">Deep learning MRI classification, browser proctoring models, and LLM study workflows.</p>
+            <div class="tag-list">
+              <span class="tag tag-accent">TensorFlow</span>
+              <span class="tag tag-accent">PyTorch</span>
+              <span class="tag">TensorFlow.js</span>
+              <span class="tag">ResNet50</span>
+              <span class="tag">BlazeFace / Coco-SSD</span>
+              <span class="tag">Ollama / LLM APIs</span>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="databases">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">DB</span>
+              <h3>Databases &amp; Data</h3>
+            </div>
+            <p class="skill-desc">Relational and NoSQL schema design, authentication storage, and DBMS fundamentals.</p>
+            <div class="tag-list">
+              <span class="tag tag-accent">MongoDB</span>
+              <span class="tag tag-accent">MySQL</span>
+              <span class="tag">Mongoose</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">DBMS</span>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="tools">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">⌘</span>
+              <h3>Tools &amp; AI Assistants</h3>
+            </div>
+            <p class="skill-desc">Daily engineering environment, version control, spreadsheets, and BI analytics.</p>
+            <div class="tag-list">
+              <span class="tag tag-accent">Git</span>
+              <span class="tag tag-accent">GitHub</span>
+              <span class="tag">VS Code</span>
+              <span class="tag">Excel</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">Codex</span>
+              <span class="tag">GitHub Copilot</span>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="languages">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">∑</span>
+              <h3>CS Foundations</h3>
+            </div>
+            <p class="skill-desc">Algorithmic problem solving and secure architectural design across academic builds.</p>
+            <div class="tag-list">
+              <span class="tag tag-accent">DSA (70+ Problems)</span>
+              <span class="tag">Arrays, Trees &amp; Graphs</span>
+              <span class="tag">RESTful APIs</span>
+              <span class="tag">JWT, OTP &amp; RBAC Auth</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Experience -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-heading">
+            <span class="eyebrow">03 / Project Experience</span>
+            <h2>Featured Academic &amp; Engineering Builds</h2>
+          </div>
+          <p class="section-subcopy">Click <strong>Architecture Details</strong> on any project to inspect its full design and implementation.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Alzheimer's Disease Detection System -->
+          <article class="project-card project-card--featured reveal">
+            <div class="project-visual project-visual--ml">
+              <div class="project-head-row">
+                <h3 class="project-title">Alzheimer’s Disease Detection System</h3>
+                <span class="project-year">2025</span>
+              </div>
+
+              <div class="project-badge-group">
+                <span class="project-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 3a6 6 0 0 0-6 6c0 1.5.6 2.8 1.5 3.8-.3.9-.5 1.8-.5 2.7A4.5 4.5 0 0 0 11.5 20h1a4.5 4.5 0 0 0 4.5-4.5c0-.9-.2-1.8-.5-2.7A5.97 5.97 0 0 0 18 9a6 6 0 0 0-6-6z"></path>
+                    <path d="M12 3v17"></path>
+                  </svg>
+                </span>
+                <span class="project-role">Machine Learning Developer</span>
+              </div>
+
+              <div class="preview-window">
+                <div class="preview-bar">
+                  <div class="preview-title">
+                    <span class="preview-dot" aria-hidden="true"></span>
+                    <span>localhost:8501 · Alzheimer System</span>
+                  </div>
+                  <div class="preview-tabs" role="tablist" aria-label="Alzheimer Project Preview">
+                    <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-preview-group="alz" data-preview-target="alz-arch">Pipeline</button>
+                    <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-group="alz" data-preview-target="alz-ui">Prediction UI</button>
+                  </div>
+                </div>
+
+                <!-- View 1: Pipeline & Files -->
+                <div class="preview-pane active" id="alz-arch" role="tabpanel">
+                  <div class="pipeline-diagram">
+                    <div class="pipe-node">
+                      <span class="pipe-step">01</span>
+                      <span>SQLite Auth</span>
+                    </div>
+                    <span class="pipe-arrow" aria-hidden="true">→</span>
+                    <div class="pipe-node">
+                      <span class="pipe-step">02</span>
+                      <span>MRI Upload</span>
+                    </div>
+                    <span class="pipe-arrow" aria-hidden="true">→</span>
+                    <div class="pipe-node pipe-node--highlight">
+                      <span class="pipe-step">03</span>
+                      <span>ResNet50</span>
+                    </div>
+                    <span class="pipe-arrow" aria-hidden="true">→</span>
+                    <div class="pipe-node">
+                      <span class="pipe-step">04</span>
+                      <span>Dashboard</span>
+                    </div>
+                  </div>
+                  <div class="stage-strip">
+                    <span class="stage-pill">app.py</span>
+                    <span class="stage-pill">trainfinal.py</span>
+                    <span class="stage-pill">users.db</span>
+                    <span class="stage-pill">alzheimer_best.pth</span>
+                    <span class="stage-pill">alzheimer_model.h5</span>
+                  </div>
+                </div>
+
+                <!-- View 2: Streamlit Prediction & Probability Chart -->
+                <div class="preview-pane" id="alz-ui" role="tabpanel" hidden>
+                  <div class="mini-banner mini-banner--emerald">
+                    <span>Sample Output: <strong>MildDemented</strong></span>
+                    <span class="mono-pill">Confidence: 45.34%</span>
+                  </div>
+
+                  <div class="mini-split">
+                    <div class="mri-scan-box" aria-hidden="true">
+                      <svg viewBox="0 0 80 80" width="60" height="60" fill="none">
+                        <rect x="4" y="4" width="72" height="72" rx="10" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+                        <path d="M40 16c-13 0-22 10-22 23 0 11 7 21 17 24v-7c-5-2-9-8-9-16 0-9 6-16 14-16s14 7 14 16c0 8-4 14-9 16v7c10-3 17-13 17-24 0-13-9-23-22-23z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M40 24v34M31 34c3-2 6-2 9 0M49 34c-3-2-6-2-9 0M30 44c3 2 7 2 10 0M50 44c-3 2-7 2-10 0" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                      <span>MRI Upload · JPG/PNG</span>
+                    </div>
+
+                    <div class="prob-bars" aria-label="4-stage probability preview">
+                      <div class="prob-row">
+                        <span>MildDemented</span>
+                        <div class="prob-track"><div class="prob-fill prob-fill--lead" style="width: 45.3%"></div></div>
+                      </div>
+                      <div class="prob-row">
+                        <span>ModerateDemented</span>
+                        <div class="prob-track"><div class="prob-fill" style="width: 35%"></div></div>
+                      </div>
+                      <div class="prob-row">
+                        <span>NonDemented</span>
+                        <div class="prob-track"><div class="prob-fill" style="width: 16%"></div></div>
+                      </div>
+                      <div class="prob-row">
+                        <span>VeryMildDemented</span>
+                        <div class="prob-track"><div class="prob-fill" style="width: 3.7%"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-stack-block">
+                <span class="stack-label">Tech Stack</span>
+                <div class="tag-list">
+                  <span class="tag tag-accent">Python</span>
+                  <span class="tag">Streamlit</span>
+                  <span class="tag">TensorFlow</span>
+                  <span class="tag">PyTorch</span>
+                  <span class="tag">SQLite</span>
+                </div>
+              </div>
+
+              <div class="project-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary project-detail-btn project-detail-btn--full"
+                  data-project="alzheimers"
+                >
+                  <span>Architecture Details</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Skill Assess -->
+          <article class="project-card project-card--featured reveal">
+            <div class="project-visual project-visual--fs">
+              <div class="project-head-row">
+                <h3 class="project-title">Skill Assess: Secure Digital Exam Portal with AI Proctoring</h3>
+                <span class="project-year">2026</span>
+              </div>
+
+              <div class="project-badge-group">
+                <span class="project-icon-box project-icon-box--cyan" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                  </svg>
+                </span>
+                <span class="project-role">Full Stack Developer</span>
+              </div>
+
+              <div class="preview-window">
+                <div class="preview-bar">
+                  <div class="preview-title">
+                    <span class="preview-dot preview-dot--cyan" aria-hidden="true"></span>
+                    <span>Electron Secure Browser · Proctoring</span>
+                  </div>
+                  <div class="preview-tabs" role="tablist" aria-label="Skill Assess Preview">
+                    <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-preview-group="exam" data-preview-target="exam-arch">Pipeline</button>
+                    <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-group="exam" data-preview-target="exam-hud">Proctoring HUD</button>
+                  </div>
+                </div>
+
+                <!-- View 1: Pipeline & Capabilities -->
+                <div class="preview-pane active" id="exam-arch" role="tabpanel">
+                  <div class="pipeline-diagram">
+                    <div class="pipe-node">
+                      <span class="pipe-step">01</span>
+                      <span>OTP + JWT</span>
+                    </div>
+                    <span class="pipe-arrow" aria-hidden="true">→</span>
+                    <div class="pipe-node">
+                      <span class="pipe-step">02</span>
+                      <span>Electron Lock</span>
+                    </div>
+                    <span class="pipe-arrow" aria-hidden="true">→</span>
+                    <div class="pipe-node pipe-node--highlight">
+                      <span class="pipe-step">03</span>
+                      <span>AI Proctoring</span>
+                    </div>
+                    <span class="pipe-arrow" aria-hidden="true">→</span>
+                    <div class="pipe-node">
+                      <span class="pipe-step">04</span>
+                      <span>Code &amp; Risk</span>
+                    </div>
+                  </div>
+                  <div class="stage-strip">
+                    <span class="stage-pill">Admin / Faculty / Student</span>
+                    <span class="stage-pill">MCQ · Coding · Mixed</span>
+                    <span class="stage-pill">Bulk Doc Import</span>
+                    <span class="stage-pill">AI Practice Lab (Ollama)</span>
+                  </div>
+                </div>
+
+                <!-- View 2: Lockdown & Proctoring HUD -->
+                <div class="preview-pane" id="exam-hud" role="tabpanel" hidden>
+                  <div class="mini-banner mini-banner--cyan">
+                    <span><strong>LOCKDOWN ACTIVE</strong> · Fullscreen &amp; Shortcut Guard</span>
+                    <span class="mono-pill">JWT + OTP</span>
+                  </div>
+
+                  <div class="hud-grid">
+                    <div class="hud-cell">
+                      <span class="hud-k">Face Monitor</span>
+                      <strong class="hud-v">BlazeFace</strong>
+                      <span class="hud-s">Single &amp; multi-face check</span>
+                    </div>
+                    <div class="hud-cell">
+                      <span class="hud-k">Object Scan</span>
+                      <strong class="hud-v">Coco-SSD</strong>
+                      <span class="hud-s">Phone detection guard</span>
+                    </div>
+                    <div class="hud-cell">
+                      <span class="hud-k">Risk Engine</span>
+                      <strong class="hud-v">0–100 Score</strong>
+                      <span class="hud-s">Tab switch &amp; blur alerts</span>
+                    </div>
+                    <div class="hud-cell">
+                      <span class="hud-k">Code Runner</span>
+                      <strong class="hud-v">Python &amp; JS</strong>
+                      <span class="hud-s">Hidden testcase grading</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-stack-block">
+                <span class="stack-label">Tech Stack</span>
+                <div class="tag-list">
+                  <span class="tag tag-accent">React.js</span>
+                  <span class="tag">Node.js</span>
+                  <span class="tag">Express.js</span>
+                  <span class="tag">MongoDB</span>
+                  <span class="tag">Electron</span>
+                  <span class="tag">TensorFlow.js</span>
+                </div>
+              </div>
+
+              <div class="project-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary project-detail-btn project-detail-btn--full"
+                  data-project="skillassess"
+                >
+                  <span>Architecture Details</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Timeline -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">04 / Education</span>
+          <h2>Academic Background</h2>
+        </div>
+
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <h3>Vignan’s Foundation for Science, Technology and Research</h3>
+                  <p class="timeline-degree">B.Tech in Computer Science and Engineering</p>
+                </div>
+                <span class="score-badge">CGPA: 8.2</span>
+              </div>
+              <div class="timeline-meta">
+                <span>2023 – Present</span>
+                <span>Vadlamudi, Andhra Pradesh</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <h3>Sri Chaitanya Boys Junior College</h3>
+                  <p class="timeline-degree">Intermediate (MPC)</p>
+                </div>
+                <span class="score-badge">97.4%</span>
+              </div>
+              <div class="timeline-meta">
+                <span>2021 – 2023</span>
+                <span>Vijayawada, Andhra Pradesh</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <h3>Sarada High School</h3>
+                  <p class="timeline-degree">Secondary School Certificate (SSC)</p>
+                </div>
+                <span class="score-badge">96.8%</span>
+              </div>
+              <div class="timeline-meta">
+                <span>2021</span>
+                <span>Parchur, Andhra Pradesh</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications, Achievements & Extracurriculars -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">05 / Certifications &amp; Achievements</span>
+          <h2>Certifications, Achievements &amp; Extracurriculars</h2>
+        </div>
+
+        <div class="certifications-grid">
+          <!-- Certifications -->
+          <div class="cred-column reveal">
+            <h3 class="sub-heading">Certifications</h3>
+            <div class="cred-cards">
+              <article class="cred-card">
+                <div class="cred-badge">Mar 2026</div>
+                <h4>Intel Digital Readiness: AI for Future Workforce</h4>
+                <p>Focus on Computer Vision and practical AI workforce readiness.</p>
+              </article>
+
+              <article class="cred-card">
+                <div class="cred-badge">NPTEL</div>
+                <h4>Learning Analytics Tools &amp; E-Business</h4>
+                <p>Completed NPTEL coursework in Learning Analytics Tools (<strong>82%</strong>) and E-Business (<strong>55%</strong>).</p>
+              </article>
+
+              <article class="cred-card">
+                <div class="cred-badge">BI &amp; Analytics</div>
+                <h4>Power BI Certification</h4>
+                <p>Data modeling, interactive dashboarding, and business intelligence reporting.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Achievements & Extracurricular -->
+          <div class="cred-column reveal">
+            <h3 class="sub-heading">Achievements &amp; Extracurricular Activities</h3>
+            <div class="cred-cards">
+              <article class="cred-card cred-card--accent">
+                <div class="cred-badge">Problem Solving</div>
+                <h4>70+ Data Structures &amp; Algorithms Problems</h4>
+                <p>
+                  Solved 70+ DSA problems across <strong>arrays, trees, and graphs</strong>, demonstrating strong problem-solving and algorithmic thinking skills.
+                </p>
+              </article>
+
+              <article class="cred-card">
+                <div class="cred-badge">Leadership &amp; Minor</div>
+                <h4>Vignan Mahotsav &amp; Event Management Minor</h4>
+                <p>
+                  Coordinated logistics for <strong>Vignan Mahotsav</strong> for smooth event execution, and selected <strong>Event Management</strong> as a minor subject with active academic participation.
+                </p>
+              </article>
+
+              <article class="cred-card">
+                <div class="cred-badge">2026 Hackathon</div>
+                <h4>Agentic AI Hackathon 2026</h4>
+                <p>
+                  Participated in the <strong>Agentic AI Hackathon 2026</strong>, organized by Vignan’s Foundation for Science, Technology and Research, Guntur.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-wrapper reveal">
+          <div class="contact-info">
+            <span class="eyebrow">06 / Contact</span>
+            <h2>Let’s Connect &amp; Collaborate</h2>
+            <p class="contact-lead">
+              Interested in software development, problem-solving, and collaborative teamwork. Reach out directly or send a message using the quick composer.
+            </p>
+
+            <div class="contact-methods">
+              <div class="contact-row">
+                <div>
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:adityanaga86@gmail.com" class="contact-value">adityanaga86@gmail.com</a>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm copy-trigger" data-copy="adityanaga86@gmail.com">Copy</button>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:6309854728" class="contact-value">6309854728</a>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm copy-trigger" data-copy="6309854728">Copy</button>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <span class="contact-label">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/ganimisetty-naga-aditya-84a8952ba/" target="_blank" rel="noopener noreferrer" class="contact-value">linkedin.com/in/ganimisetty-naga-aditya-84a8952ba</a>
+                </div>
+                <a href="https://www.linkedin.com/in/ganimisetty-naga-aditya-84a8952ba/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Open</a>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <span class="contact-label">GitHub</span>
+                  <a href="https://github.com/231fa04248" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/231fa04248</a>
+                </div>
+                <a href="https://github.com/231fa04248" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Open</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <h3>Quick Message Composer</h3>
+            <p class="form-note">Composes a pre-filled email draft in your mail app (or copies your message).</p>
+
+            <div class="field">
+              <label for="sender-name">Your Name</label>
+              <input type="text" id="sender-name" name="name" placeholder="e.g. Recruiter / Teammate" required />
+            </div>
+
+            <div class="field">
+              <label for="sender-email">Your Email</label>
+              <input type="email" id="sender-email" name="email" placeholder="you@company.com" required />
+            </div>
+
+            <div class="field">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Hi Naga Aditya, let's connect regarding..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Open in Mail App</button>
+              <button type="button" class="btn btn-secondary" id="copy-draft-btn">Copy Draft</button>
+            </div>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> Ganimisetty Naga Aditya. Built with semantic HTML, CSS &amp; JavaScript.</p>
+      <div class="footer-links">
+        <a href="https://github.com/231fa04248" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ganimisetty-naga-aditya-84a8952ba/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#top">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modal-project-meta"></span>
+          <h3 id="modal-project-title"></h3>
+        </div>
+        <button type="button" class="icon-btn" id="close-project-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-content" id="modal-project-body"></div>
+    </div>
+  </div>
+
+  <!-- Printable Resume Modal -->
+  <div class="modal-backdrop" id="resume-modal" hidden>
+    <div class="modal-dialog modal-dialog--wide" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+      <div class="modal-head no-print">
+        <div>
+          <span class="eyebrow">Formatted Resume Sheet</span>
+          <h3 id="resume-modal-title">Ganimisetty Naga Aditya — Resume</h3>
+        </div>
+        <div class="modal-head-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="print-resume-btn">Print / Save PDF</button>
+          <button type="button" class="icon-btn" id="close-resume-modal" aria-label="Close resume modal">✕</button>
+        </div>
+      </div>
+
+      <div class="resume-sheet" id="printable-resume">
+        <div class="resume-header">
+          <h1>GANIMISETTY NAGA ADITYA</h1>
+          <div class="resume-contact-line">
+            <span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+              </svg>
+              6309854728
+            </span>
+            <span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              adityanaga86@gmail.com
+            </span>
+            <span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+              <a href="https://www.linkedin.com/in/ganimisetty-naga-aditya-84a8952ba/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ganimisetty-naga-aditya-84a8952ba</a>
+            </span>
+            <span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-1.95c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+              github.com/231fa04248
+            </span>
+          </div>
+        </div>
+
+        <section class="resume-block">
+          <h2>PROFESSIONAL SUMMARY</h2>
+          <p>
+            Computer Science student skilled in Python, JavaScript, SQL, MongoDB, and Excel. Familiar with Data Structures and Algorithms (DSA), DBMS, Git, GitHub, and full-stack web development through academic projects. Experienced in using AI tools such as Codex and GitHub Copilot for coding assistance and debugging. Interested in software development, problem-solving, and teamwork.
+          </p>
+        </section>
+
+        <section class="resume-block">
+          <h2>TECHNICAL SKILLS</h2>
+          <ul>
+            <li><strong>Programming Languages:</strong> Python, JavaScript, C.</li>
+            <li><strong>Web Technologies:</strong> HTML, CSS.</li>
+            <li><strong>Databases:</strong> MongoDB, MySQL.</li>
+            <li><strong>Tools &amp; Platforms:</strong> Git, GitHub, VS Code, Excel.</li>
+          </ul>
+        </section>
+
+        <section class="resume-block">
+          <h2>PROJECTS</h2>
+          <div class="resume-entry">
+            <div class="resume-entry-top">
+              <strong>Machine Learning – Alzheimer’s Disease Detection System</strong>
+              <span>2025</span>
+            </div>
+            <div class="resume-entry-sub">Python, Streamlit, TensorFlow, PyTorch, SQLite</div>
+            <ul>
+              <li>Built a ResNet50-based MRI classification system for multi-stage Alzheimer’s disease detection using a dataset of 6,400 images.</li>
+              <li>Developed a secure Streamlit web application with SQLite-based authentication, MRI upload, prediction, and dashboard visualization.</li>
+              <li>Achieved near real-time inference with an average latency of 114 ms per image on CPU.</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <div class="resume-entry-top">
+              <strong>Full Stack – Skill Assess: Secure Digital Exam Portal with AI Proctoring</strong>
+              <span>2026</span>
+            </div>
+            <div class="resume-entry-sub">React.js, Node.js, Express.js, MongoDB, TensorFlow.js</div>
+            <ul>
+              <li>Developed and optimized a secure online examination portal using React.js, Node.js, Express.js, and MongoDB.</li>
+              <li>Implemented authentication, AI-based proctoring, coding evaluation, and result tracking features.</li>
+              <li>Designed RESTful APIs and improved secure exam workflows for better user experience.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-block">
+          <h2>EDUCATION</h2>
+          <div class="resume-entry">
+            <div class="resume-entry-top">
+              <strong>Vignan’s Foundation for Science, Technology and Research</strong>
+              <span>2023 -Present</span>
+            </div>
+            <div class="resume-entry-top">
+              <span>B.Tech in Computer Science and Engineering (<strong>CGPA: 8.2</strong>)</span>
+              <span class="resume-location">Vadlamudi, Andhra Pradesh</span>
+            </div>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry-top">
+              <strong>Sri Chaitanya Boys Junior College</strong>
+              <span>2021 - 2023</span>
+            </div>
+            <div class="resume-entry-top">
+              <span>Intermediate (MPC) (<strong>97.4%</strong>)</span>
+              <span class="resume-location">Vijayawada, Andhra Pradesh</span>
+            </div>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry-top">
+              <strong>Sarada High School</strong>
+              <span>2021</span>
+            </div>
+            <div class="resume-entry-top">
+              <span>Secondary School Certificate (SSC) (<strong>96.8%</strong>)</span>
+              <span class="resume-location">Parchur, Andhra Pradesh</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="resume-block">
+          <h2>CERTIFICATIONS &amp; ACHIEVEMENTS</h2>
+          <ul>
+            <li>NPTEL: Learning Analytics Tools (82%), E-Business (55%).</li>
+            <li>Intel Digital Readiness: AI for Future Workforce (Computer Vision), Mar 2026.</li>
+            <li>Participated in the Agentic AI Hackathon 2026, organized by Vignan’s Foundation for Science, Technology Research, Guntur.</li>
+          </ul>
+        </section>
+
+        <section class="resume-block">
+          <h2>EXTRACURRICULAR ACTIVITIES</h2>
+          <ul>
+            <li>Coordinated logistics for Vignan Mahotsav, ensuring smooth execution of large-scale college events.</li>
+            <li>Selected Event Management as my minor subject and actively participated in event-related academic activities.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
