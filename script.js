@@ -378,8 +378,10 @@
   if (typedRoleEl && !prefersReducedMotion) {
     const roles = [
       "Computer Science Student",
-      "Full-Stack Developer",
-      "Python & JavaScript Builder"
+      "Machine Learning Developer",
+      "Deep Learning Developer",
+      "MERN Stack Developer",
+      "Full-Stack Developer"
     ];
     let roleIdx = 0;
     let charIdx = roles[0].length;
