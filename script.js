@@ -97,22 +97,18 @@
      Skill Category Filtering & Skill Tag Stagger
      ======================================================================== */
   const filterButtons = document.querySelectorAll(".filter-btn");
+  const skillsGrid = document.getElementById("skills-grid");
   const skillCards = document.querySelectorAll(".skill-card");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  skillCards.forEach((card) => {
+  skillCards.forEach((card, cardIdx) => {
+    card.style.setProperty("--stagger", String(cardIdx));
     card.querySelectorAll(".tag").forEach((tag, idx) => {
       tag.style.setProperty("--tag-i", String(idx));
     });
-    card.addEventListener("transitionend", (e) => {
-      if (e.target === card && e.propertyName === "transform") {
-        card.classList.add("is-settled");
-      }
-    });
     card.addEventListener("animationend", (e) => {
-      if (e.animationName === "skillFilterIn") {
+      if (e.animationName === "skillCardOneByOne") {
         card.classList.remove("is-filter-enter");
-        card.classList.add("is-settled");
       }
     });
   });
@@ -121,6 +117,7 @@
     btn.addEventListener("click", () => {
       const filter = btn.getAttribute("data-filter");
       filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
+      if (skillsGrid) skillsGrid.classList.add("is-visible");
 
       let visibleIndex = 0;
       skillCards.forEach((card) => {
@@ -468,7 +465,6 @@
 
   // Assign staggered reveal indices across card groups
   const staggerGroups = [
-    ".skills-grid .skill-card",
     ".projects-grid .project-card",
     ".timeline .timeline-item",
     ".cred-cards .cred-card",
@@ -500,18 +496,27 @@
     if (prefersReducedMotion) {
       revealEls.forEach((el) => el.classList.add("is-visible"));
     } else {
-      const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
+      const createRevealObserver = (options) =>
+        new IntersectionObserver((entries, observer) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           });
-        },
-        { threshold: 0.04, rootMargin: "0px 0px -24px 0px" }
-      );
+        }, options);
 
-      revealEls.forEach((el) => revealObserver.observe(el));
+      const revealObserver = createRevealObserver({ threshold: 0.04, rootMargin: "0px 0px -24px 0px" });
+      revealEls.forEach((el) => {
+        if (el !== skillsGrid) revealObserver.observe(el);
+      });
+
+      if (skillsGrid) {
+        const skillsObserver = createRevealObserver({
+          threshold: window.innerWidth <= 720 ? 0.08 : 0.16,
+          rootMargin: "0px 0px -45px 0px"
+        });
+        skillsObserver.observe(skillsGrid);
+      }
     }
 
     const navObserver = new IntersectionObserver(

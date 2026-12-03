@@ -721,6 +721,12 @@ button {
   gap: 1.1rem;
 }
 
+.skills-grid.reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 .skill-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -731,10 +737,20 @@ button {
   gap: 0.85rem;
   overflow: hidden;
   transition:
-    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color var(--transition),
     background-color var(--transition),
     box-shadow var(--transition);
+}
+
+.skills-grid:not(.is-visible) .skill-card {
+  opacity: 0;
+  transform: translateY(36px) scale(0.94);
+  pointer-events: none;
+}
+
+.skills-grid.is-visible .skill-card {
+  animation: skillCardOneByOne 520ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 0) * 190ms) backwards;
 }
 
 .skill-card::before {
@@ -751,8 +767,7 @@ button {
   pointer-events: none;
 }
 
-.skill-card:hover,
-.reveal.is-visible .skill-card.stagger-item:hover {
+.skill-card:hover {
   transform: translateY(-6px);
   border-color: rgba(16, 185, 129, 0.45);
   background: var(--bg-card-hover);
@@ -767,13 +782,8 @@ button {
   display: none;
 }
 
-.skill-card.is-filter-enter {
-  animation: skillFilterIn 420ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--filter-i, 0) * 65ms) backwards;
-}
-
-.reveal.is-visible .skill-card.stagger-item.is-settled {
-  transition-duration: 240ms;
-  transition-delay: 0ms;
+.skills-grid.is-visible .skill-card.is-filter-enter {
+  animation: skillCardOneByOne 460ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--filter-i, 0) * 140ms) backwards;
 }
 
 .skill-card-head {
@@ -841,11 +851,11 @@ button {
 }
 
 .skills-grid.is-visible .skill-card .tag {
-  animation: tagWaveIn 380ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 0) * 75ms + var(--tag-i, 0) * 40ms + 110ms) backwards;
+  animation: tagWaveIn 340ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 0) * 190ms + var(--tag-i, 0) * 40ms + 160ms) backwards;
 }
 
 .skill-card.is-filter-enter .tag {
-  animation: tagWaveIn 360ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--filter-i, 0) * 60ms + var(--tag-i, 0) * 35ms + 70ms) backwards;
+  animation: tagWaveIn 320ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--filter-i, 0) * 140ms + var(--tag-i, 0) * 35ms + 120ms) backwards;
 }
 
 .skills-grid.is-visible .skill-card .tag:hover {
@@ -1843,8 +1853,8 @@ button {
   50% { opacity: 1; transform: translateX(3px); }
 }
 
-@keyframes skillFilterIn {
-  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+@keyframes skillCardOneByOne {
+  from { opacity: 0; transform: translateY(36px) scale(0.94); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -1897,6 +1907,7 @@ button {
   html { scroll-behavior: auto; }
   .reveal,
   .stagger-item,
+  .skills-grid:not(.is-visible) .skill-card,
   .skills-grid:not(.is-visible) .skill-card .tag {
     opacity: 1;
     transform: none;
