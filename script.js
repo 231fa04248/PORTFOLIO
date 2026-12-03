@@ -293,13 +293,13 @@
       ? `<div class="pipeline-diagram">${data.pipeline
           .map(
             (step, idx) =>
-              `<div class="pipe-node ${idx === 2 ? "pipe-node--highlight" : ""}"><span class="pipe-step">0${idx + 1}</span><span>${step}</span></div>`
+              `<div class="pipe-node"><span class="pipe-step">0${idx + 1}</span><span>${step}</span></div>`
           )
           .join('<span class="pipe-arrow">→</span>')}</div>`
       : "";
 
     const bulletsHtml = data.highlights.map((item) => `<li>${item}</li>`).join("");
-    const tagsHtml = data.stack.map((t) => `<span class="tag tag-accent">${t}</span>`).join("");
+    const tagsHtml = data.stack.map((t) => `<span class="tag">${t}</span>`).join("");
 
     modalProjectBody.innerHTML = `
       <p>${data.summary}</p>
