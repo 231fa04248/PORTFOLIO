@@ -162,7 +162,7 @@
       if (charIdx < fullText.length) {
         charIdx += 1;
         tag.textContent = fullText.slice(0, charIdx);
-        const charDelay = fullText.length > 14 ? 26 : 42;
+        const charDelay = fullText.length > 14 ? 56 : 88;
         schedule(stepType, charDelay);
       } else {
         tag.classList.remove("is-tag-typing");
@@ -170,7 +170,7 @@
         tagIdx += 1;
         charIdx = 0;
         if (tagIdx < tags.length) {
-          schedule(stepType, 120);
+          schedule(stepType, 280);
         }
       }
     };
@@ -207,7 +207,7 @@
 
         if (visible) {
           card.style.setProperty("--appear-i", String(visibleIndex));
-          const delayMs = 180 + visibleIndex * 180;
+          const delayMs = 240 + visibleIndex * 240;
           visibleIndex += 1;
           if (!prefersReducedMotion) void card.offsetWidth;
           card.classList.add("is-visible");
@@ -498,20 +498,20 @@
         if (charIdx < current.length) {
           charIdx += 1;
           typedRoleEl.textContent = current.slice(0, charIdx);
-          setTimeout(tickRole, 58);
+          setTimeout(tickRole, 90);
         } else {
           deleting = true;
-          setTimeout(tickRole, 1750);
+          setTimeout(tickRole, 2300);
         }
       } else {
         if (charIdx > 0) {
           charIdx -= 1;
           typedRoleEl.textContent = current.slice(0, charIdx);
-          setTimeout(tickRole, 34);
+          setTimeout(tickRole, 52);
         } else {
           deleting = false;
           roleIdx = (roleIdx + 1) % roles.length;
-          setTimeout(tickRole, 300);
+          setTimeout(tickRole, 420);
         }
       }
     };
@@ -603,7 +603,7 @@
             visibleBatch.forEach((entry, batchIdx) => {
               entry.target.style.setProperty("--appear-i", String(batchIdx));
               entry.target.classList.add("is-visible");
-              startSkillTyping(entry.target, 220 + batchIdx * 220);
+              startSkillTyping(entry.target, 280 + batchIdx * 300);
               skillsCardObserver.unobserve(entry.target);
             });
           },

@@ -742,7 +742,7 @@ button {
 }
 
 .skill-card.is-visible {
-  animation: skillCardOneByOne 480ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--appear-i, 0) * 220ms) backwards;
+  animation: skillCardOneByOne 580ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--appear-i, 0) * 300ms) backwards;
 }
 
 .skill-card::before {
@@ -845,7 +845,7 @@ button {
   align-items: center;
   border-color: rgba(16, 185, 129, 0.48);
   color: var(--text);
-  animation: tagWaveIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tagWaveIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .skill-card .tag.is-tag-typing::after {
