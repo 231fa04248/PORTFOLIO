@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script>
     (function () {
       try {
@@ -132,7 +132,11 @@
     <section class="hero section">
       <div class="container hero-grid">
         <div class="hero-content reveal">
-          <p class="hero-greeting">Hello, I’m</p>
+          <p class="hero-greeting">
+            <span>Hello, I’m</span>
+            <span class="greeting-sep" aria-hidden="true">&middot;</span>
+            <span class="typed-role" id="typed-role">Full-Stack Developer</span><span class="typed-cursor" aria-hidden="true"></span>
+          </p>
 
           <h1 class="hero-title">
             Ganimisetty<br />
@@ -199,10 +203,6 @@
                 <div class="metric-row">
                   <span class="metric-label">Alzheimer's Dataset Size</span>
                   <span class="metric-val">6,400 MRIs (4 Stages)</span>
-                </div>
-                <div class="metric-row">
-                  <span class="metric-label">DSA Problems Solved</span>
-                  <span class="metric-val">70+ (Arrays, Trees, Graphs)</span>
                 </div>
                 <div class="metric-row">
                   <span class="metric-label">B.Tech CSE CGPA</span>
@@ -367,7 +367,7 @@
             </div>
             <p class="skill-desc">Algorithmic problem solving and secure architectural design across academic builds.</p>
             <div class="tag-list">
-              <span class="tag tag-accent">DSA (70+ Problems)</span>
+              <span class="tag tag-accent">Data Structures &amp; Algorithms</span>
               <span class="tag">Arrays, Trees &amp; Graphs</span>
               <span class="tag">RESTful APIs</span>
               <span class="tag">JWT, OTP &amp; RBAC Auth</span>
@@ -745,14 +745,6 @@
           <div class="cred-column reveal">
             <h3 class="sub-heading">Achievements &amp; Extracurricular Activities</h3>
             <div class="cred-cards">
-              <article class="cred-card cred-card--accent">
-                <div class="cred-badge">Problem Solving</div>
-                <h4>70+ Data Structures &amp; Algorithms Problems</h4>
-                <p>
-                  Solved 70+ DSA problems across <strong>arrays, trees, and graphs</strong>, demonstrating strong problem-solving and algorithmic thinking skills.
-                </p>
-              </article>
-
               <article class="cred-card">
                 <div class="cred-badge">Leadership &amp; Minor</div>
                 <h4>Vignan Mahotsav &amp; Event Management Minor</h4>
@@ -761,7 +753,7 @@
                 </p>
               </article>
 
-              <article class="cred-card">
+              <article class="cred-card cred-card--accent">
                 <div class="cred-badge">2026 Hackathon</div>
                 <h4>Agentic AI Hackathon 2026</h4>
                 <p>
@@ -997,6 +989,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

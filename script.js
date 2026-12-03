@@ -369,10 +369,52 @@
      Scroll Progress, Stagger Reveals, Card Spotlight & Nav Spy
      ======================================================================== */
   const scrollProgress = document.getElementById("scroll-progress");
+  const typedRoleEl = document.getElementById("typed-role");
   const revealEls = document.querySelectorAll(".reveal");
   const navLinks = document.querySelectorAll(".nav-links a");
   const sections = document.querySelectorAll("main section[id]");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (typedRoleEl && !prefersReducedMotion) {
+    const roles = [
+      "Full-Stack Developer",
+      "Machine Learning Developer",
+      "Computer Science Student",
+      "Python & JavaScript Builder"
+    ];
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let deleting = false;
+
+    const tickRole = () => {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        if (charIdx < current.length) {
+          charIdx += 1;
+          typedRoleEl.textContent = current.slice(0, charIdx);
+          setTimeout(tickRole, 58);
+        } else {
+          deleting = true;
+          setTimeout(tickRole, 1750);
+        }
+      } else {
+        if (charIdx > 0) {
+          charIdx -= 1;
+          typedRoleEl.textContent = current.slice(0, charIdx);
+          setTimeout(tickRole, 34);
+        } else {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(tickRole, 300);
+        }
+      }
+    };
+
+    setTimeout(() => {
+      deleting = true;
+      tickRole();
+    }, 1800);
+  }
 
   if (scrollProgress) {
     let scrollTicking = false;
