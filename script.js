@@ -105,6 +105,28 @@
   let skillsGridObserver = null;
   let skillsSequenceTimer = null;
   let skillsSequenceToken = 0;
+  let isTrainSliding = false;
+
+  function getCenterTranslateX(targetCard) {
+    if (!skillsViewport || !skillsGrid || !targetCard) return 0;
+    const padLeft = parseFloat(getComputedStyle(skillsViewport).paddingLeft) || 0;
+    const cardCenter = padLeft + targetCard.offsetLeft + targetCard.offsetWidth / 2;
+    return skillsViewport.clientWidth / 2 - cardCenter;
+  }
+
+  function arrangeCenteredTrainOrder(cards) {
+    if (!skillsGrid) return cards;
+    const ordered =
+      cards.length >= 3 ? [cards[cards.length - 1], ...cards.slice(0, -1)] : cards.slice();
+    ordered.forEach((c) => skillsGrid.appendChild(c));
+    return ordered;
+  }
+
+  function centerActiveTrainCard(targetCard) {
+    if (!skillsGrid || !targetCard) return;
+    skillsGrid.style.transition = "none";
+    skillsGrid.style.transform = `translateX(${getCenterTranslateX(targetCard)}px)`;
+  }
 
   function cancelSkillsSequence() {
     if (skillsSequenceTimer) {
@@ -112,6 +134,7 @@
       skillsSequenceTimer = null;
     }
     skillsSequenceToken += 1;
+    isTrainSliding = false;
     if (skillsGrid) {
       skillsGrid.style.transition = "";
       skillsGrid.style.transform = "translateX(0)";
@@ -147,17 +170,26 @@
       skillsViewport.classList.toggle("skills-viewport--single", isSingle);
     }
 
+    const orderedCards = isSingle ? visibleCards : arrangeCenteredTrainOrder(visibleCards);
+    const centerIdx = orderedCards.length >= 3 ? 1 : 0;
+
     originalSkillCards.forEach((c) => c.classList.remove("is-card-active"));
-    visibleCards[0].classList.add("is-card-active");
+    orderedCards[centerIdx].classList.add("is-card-active");
 
     if (prefersReducedMotion) {
-      visibleCards.forEach((card) => setCardTagsState(card, true));
+      orderedCards.forEach((card) => setCardTagsState(card, true));
       return;
     }
 
+    if (!isSingle) {
+      centerActiveTrainCard(orderedCards[centerIdx]);
+      void skillsGrid.offsetWidth;
+      skillsGrid.style.transition = "";
+    }
+
     const token = skillsSequenceToken;
-    visibleCards.forEach((card, idx) => {
-      setCardTagsState(card, idx !== 0);
+    orderedCards.forEach((card, idx) => {
+      setCardTagsState(card, idx !== centerIdx);
     });
 
     const schedule = (fn, ms) => {
@@ -173,7 +205,8 @@
       );
       if (!currentVisible.length) return;
 
-      const activeCard = currentVisible[0];
+      const activeSlot = currentVisible.length >= 3 ? 1 : 0;
+      const activeCard = currentVisible[activeSlot];
       originalSkillCards.forEach((c) => c.classList.remove("is-card-active"));
       activeCard.classList.add("is-card-active");
 
@@ -198,25 +231,31 @@
           return;
         }
 
-        const nextCard = currentVisible[1];
-        const stepPx = nextCard.offsetLeft - activeCard.offsetLeft;
+        const nextSlot = activeSlot + 1 < currentVisible.length ? activeSlot + 1 : 0;
+        const nextCard = currentVisible[nextSlot];
+        const nextX = getCenterTranslateX(nextCard);
 
+        isTrainSliding = true;
         activeCard.classList.add("is-settled");
         nextCard.classList.add("is-settled");
         activeCard.classList.remove("is-card-active");
         nextCard.classList.add("is-card-active");
 
-        if (stepPx > 0) {
-          skillsGrid.style.transition = "transform 720ms cubic-bezier(0.22, 1, 0.36, 1)";
-          skillsGrid.style.transform = `translateX(-${stepPx}px)`;
-        }
+        skillsGrid.style.transition = "transform 720ms cubic-bezier(0.22, 1, 0.36, 1)";
+        skillsGrid.style.transform = `translateX(${nextX}px)`;
 
         schedule(() => {
           skillsGrid.style.transition = "none";
-          skillsGrid.appendChild(activeCard);
-          skillsGrid.style.transform = "translateX(0)";
+          if (currentVisible.length >= 3) {
+            skillsGrid.appendChild(currentVisible[0]);
+            centerActiveTrainCard(nextCard);
+          } else {
+            skillsGrid.appendChild(activeCard);
+            centerActiveTrainCard(nextCard);
+          }
           void skillsGrid.offsetWidth;
           skillsGrid.style.transition = "";
+          isTrainSliding = false;
           schedule(runActiveCardTyping, 220);
         }, 740);
       };
@@ -260,18 +299,21 @@
     schedule(runActiveCardTyping, initialDelay);
   }
 
+  if (!prefersReducedMotion) {
+    arrangeCenteredTrainOrder(originalSkillCards);
+  }
+
   originalSkillCards.forEach((card, cardIdx) => {
     card.dataset.cardIdx = String(cardIdx);
-    card.style.setProperty("--appear-i", String(cardIdx));
-    card.addEventListener("transitionend", (e) => {
-      if (e.target === card && e.propertyName === "transform" && card.classList.contains("is-visible")) {
-        card.classList.add("is-settled");
-      }
-    });
     card.querySelectorAll(".tag").forEach((tag) => {
       const fullText = tag.textContent.trim();
       tag.dataset.fullText = fullText;
       tag.setAttribute("aria-label", fullText);
+    });
+    card.addEventListener("transitionend", (e) => {
+      if (e.target === card && e.propertyName === "transform" && card.classList.contains("is-visible")) {
+        card.classList.add("is-settled");
+      }
     });
     if (cardIdx === 0) {
       card.classList.add("is-card-active");
@@ -279,6 +321,18 @@
         setCardTagsState(card, false);
       }
     }
+  });
+
+  if (!prefersReducedMotion && skillsGrid && originalSkillCards.length >= 3) {
+    centerActiveTrainCard(originalSkillCards[0]);
+  }
+
+  window.addEventListener("resize", () => {
+    if (prefersReducedMotion || isTrainSliding || !skillsGrid || skillsGrid.classList.contains("skills-grid--single")) {
+      return;
+    }
+    const activeCard = skillsGrid.querySelector(".skill-card.is-card-active");
+    if (activeCard) centerActiveTrainCard(activeCard);
   });
 
   filterButtons.forEach((btn) => {
@@ -290,7 +344,6 @@
       if (skillsGrid) {
         if (skillsGridObserver) skillsGridObserver.unobserve(skillsGrid);
         skillsGrid.classList.add("is-visible");
-        originalSkillCards.forEach((card) => skillsGrid.appendChild(card));
       }
 
       const visibleCards = [];
@@ -301,13 +354,23 @@
         card.classList.toggle("is-hidden", !visible);
 
         if (visible) {
-          card.style.setProperty("--appear-i", String(visibleCards.length));
           visibleCards.push(card);
-          if (!prefersReducedMotion) void card.offsetWidth;
-          card.classList.add("is-visible");
         } else {
           setCardTagsState(card, true);
         }
+      });
+
+      const orderedVisible =
+        visibleCards.length >= 3 ? arrangeCenteredTrainOrder(visibleCards) : visibleCards;
+
+      if (skillsGrid && !prefersReducedMotion && orderedVisible.length > 1) {
+        centerActiveTrainCard(orderedVisible[orderedVisible.length >= 3 ? 1 : 0]);
+      }
+
+      orderedVisible.forEach((card, idx) => {
+        card.style.setProperty("--appear-i", String(idx));
+        if (!prefersReducedMotion) void card.offsetWidth;
+        card.classList.add("is-visible");
       });
 
       startSkillsTrain(visibleCards, 260);
@@ -694,12 +757,14 @@
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
               skillsGrid.classList.add("is-visible");
-              const visibleCards = originalSkillCards.filter((c) => !c.classList.contains("is-hidden"));
-              visibleCards.forEach((card, idx) => {
+              const currentOrder = Array.from(skillsGrid.children).filter(
+                (c) => !c.classList.contains("is-hidden")
+              );
+              currentOrder.forEach((card, idx) => {
                 card.style.setProperty("--appear-i", String(idx));
                 card.classList.add("is-visible");
               });
-              startSkillsTrain(visibleCards, 360);
+              startSkillsTrain(originalSkillCards.filter((c) => !c.classList.contains("is-hidden")), 360);
               skillsGridObserver.unobserve(skillsGrid);
             });
           },
