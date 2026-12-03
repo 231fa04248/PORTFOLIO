@@ -100,16 +100,13 @@
   const skillsGrid = document.getElementById("skills-grid");
   const skillCards = document.querySelectorAll(".skill-card");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let skillsCardObserver = null;
 
   skillCards.forEach((card, cardIdx) => {
-    card.style.setProperty("--stagger", String(cardIdx));
+    card.dataset.cardIdx = String(cardIdx);
+    card.style.setProperty("--appear-i", String(cardIdx));
     card.querySelectorAll(".tag").forEach((tag, idx) => {
       tag.style.setProperty("--tag-i", String(idx));
-    });
-    card.addEventListener("animationend", (e) => {
-      if (e.animationName === "skillCardOneByOne") {
-        card.classList.remove("is-filter-enter");
-      }
     });
   });
 
@@ -121,18 +118,17 @@
 
       let visibleIndex = 0;
       skillCards.forEach((card) => {
+        if (skillsCardObserver) skillsCardObserver.unobserve(card);
         const category = card.getAttribute("data-category");
         const visible = filter === "all" || category === filter;
+        card.classList.remove("is-visible");
         card.classList.toggle("is-hidden", !visible);
-        card.classList.remove("is-filter-enter");
 
         if (visible) {
-          card.style.setProperty("--filter-i", String(visibleIndex));
+          card.style.setProperty("--appear-i", String(visibleIndex));
           visibleIndex += 1;
-          if (!prefersReducedMotion) {
-            void card.offsetWidth;
-            card.classList.add("is-filter-enter");
-          }
+          if (!prefersReducedMotion) void card.offsetWidth;
+          card.classList.add("is-visible");
         }
       });
     });
@@ -495,27 +491,39 @@
   if ("IntersectionObserver" in window) {
     if (prefersReducedMotion) {
       revealEls.forEach((el) => el.classList.add("is-visible"));
+      skillCards.forEach((card) => card.classList.add("is-visible"));
     } else {
-      const createRevealObserver = (options) =>
-        new IntersectionObserver((entries, observer) => {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           });
-        }, options);
+        },
+        { threshold: 0.04, rootMargin: "0px 0px -24px 0px" }
+      );
 
-      const revealObserver = createRevealObserver({ threshold: 0.04, rootMargin: "0px 0px -24px 0px" });
       revealEls.forEach((el) => {
         if (el !== skillsGrid) revealObserver.observe(el);
       });
 
-      if (skillsGrid) {
-        const skillsObserver = createRevealObserver({
-          threshold: window.innerWidth <= 720 ? 0.08 : 0.16,
-          rootMargin: "0px 0px -45px 0px"
-        });
-        skillsObserver.observe(skillsGrid);
+      if (skillCards.length) {
+        skillsCardObserver = new IntersectionObserver(
+          (entries) => {
+            const visibleBatch = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => Number(a.target.dataset.cardIdx || 0) - Number(b.target.dataset.cardIdx || 0));
+
+            visibleBatch.forEach((entry, batchIdx) => {
+              entry.target.style.setProperty("--appear-i", String(batchIdx));
+              entry.target.classList.add("is-visible");
+              skillsCardObserver.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.22, rootMargin: "0px 0px -30px 0px" }
+        );
+        skillCards.forEach((card) => skillsCardObserver.observe(card));
       }
     }
 
@@ -535,5 +543,6 @@
     sections.forEach((sec) => navObserver.observe(sec));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
+    skillCards.forEach((card) => card.classList.add("is-visible"));
   }
 })();
