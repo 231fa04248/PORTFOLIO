@@ -157,6 +157,20 @@ button {
   z-index: -2;
 }
 
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 250;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+}
+
 .bg-glow {
   position: fixed;
   width: 520px;
@@ -172,12 +186,14 @@ button {
   top: -160px;
   left: -140px;
   background: var(--accent);
+  animation: floatGlowOne 18s ease-in-out infinite alternate;
 }
 
 .bg-glow--two {
   bottom: -200px;
   right: -120px;
   background: var(--accent-2);
+  animation: floatGlowTwo 22s ease-in-out infinite alternate;
 }
 
 /* ==========================================================================
@@ -406,6 +422,8 @@ button {
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: left center;
+  animation: lineGrow 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-title {
@@ -416,10 +434,12 @@ button {
 }
 
 .accent-gradient {
-  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent));
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gradientShift 8s ease-in-out infinite;
 }
 
 .hero-subtitle {
@@ -442,12 +462,23 @@ button {
 
 /* Terminal / Spec Inspector */
 .hero-card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
   backdrop-filter: blur(10px);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.hero-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.tab-panel.active {
+  animation: fadeSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .terminal-header {
@@ -875,6 +906,15 @@ button {
   justify-content: center;
 }
 
+.preview-pane.active {
+  animation: fadeSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.preview-pane.active .prob-fill {
+  transform-origin: left center;
+  animation: barGrow 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .preview-pane[hidden] {
   display: none;
 }
@@ -1053,6 +1093,7 @@ button {
   border-color: var(--accent);
   background: linear-gradient(180deg, var(--accent-soft), var(--bg));
   box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+  animation: corePulse 3.2s ease-in-out infinite;
 }
 
 .pipe-step {
@@ -1201,6 +1242,10 @@ button {
   background: var(--bg);
   border: 3px solid var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.timeline-item:first-child .timeline-marker {
+  animation: markerPulse 2.6s ease-in-out infinite;
 }
 
 .timeline-card {
@@ -1428,6 +1473,7 @@ button {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   padding: 1.5rem;
+  animation: modalIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .modal-dialog--wide {
@@ -1581,15 +1627,55 @@ button {
   font-size: 0.86rem;
   font-weight: 500;
   box-shadow: var(--shadow-lg);
+  animation: toastIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Interactive Card Spotlight (Desktop hover) */
+.skill-card,
+.timeline-card,
+.cred-card,
+.contact-row,
+.about-panel,
+.hero-card {
+  position: relative;
+}
+
+.skill-card::after,
+.timeline-card::after,
+.cred-card::after,
+.contact-row::after,
+.about-panel::after,
+.hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(16, 185, 129, 0.09),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.skill-card:hover::after,
+.timeline-card:hover::after,
+.cred-card:hover::after,
+.contact-row:hover::after,
+.about-panel:hover::after,
+.hero-card:hover::after {
+  opacity: 1;
 }
 
 /* ==========================================================================
-   Scroll Reveal Animations
+   Scroll Reveal & Keyframe Animations
    ========================================================================== */
 .reveal {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 550ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 560ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -1597,14 +1683,90 @@ button {
   transform: translateY(0);
 }
 
+.stagger-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 460ms ease calc(var(--stagger, 0) * 65ms),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 65ms),
+    border-color var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.reveal.is-visible .stagger-item,
+.reveal.is-visible.stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.is-visible .stagger-item:hover,
+.reveal.is-visible.stagger-item:hover {
+  transition-delay: 0ms;
+}
+
+@keyframes floatGlowOne {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(42px, 34px, 0) scale(1.08); }
+}
+
+@keyframes floatGlowTwo {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-40px, -28px, 0) scale(1.07); }
+}
+
+@keyframes lineGrow {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes corePulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25); }
+  50% { box-shadow: 0 0 16px rgba(16, 185, 129, 0.28), 0 0 0 1px rgba(16, 185, 129, 0.55); }
+}
+
+@keyframes markerPulse {
+  0%, 100% { box-shadow: 0 0 0 4px var(--accent-soft); }
+  50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.22); }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.97) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal {
+  .reveal,
+  .stagger-item {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
 }

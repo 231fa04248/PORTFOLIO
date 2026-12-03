@@ -366,25 +366,83 @@
   });
 
   /* ========================================================================
-     Scroll Reveal & Nav Spy
+     Scroll Progress, Stagger Reveals, Card Spotlight & Nav Spy
      ======================================================================== */
+  const scrollProgress = document.getElementById("scroll-progress");
   const revealEls = document.querySelectorAll(".reveal");
   const navLinks = document.querySelectorAll(".nav-links a");
   const sections = document.querySelectorAll("main section[id]");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (scrollProgress) {
+    let scrollTicking = false;
+    const updateScrollProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+      scrollProgress.style.transform = `scaleX(${ratio})`;
+      scrollTicking = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          requestAnimationFrame(updateScrollProgress);
+          scrollTicking = true;
+        }
+      },
+      { passive: true }
+    );
+    updateScrollProgress();
+  }
+
+  // Assign staggered reveal indices across card groups
+  const staggerGroups = [
+    ".skills-grid .skill-card",
+    ".projects-grid .project-card",
+    ".timeline .timeline-item",
+    ".cred-cards .cred-card",
+    ".contact-methods .contact-row"
+  ];
+
+  staggerGroups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((item, index) => {
+      item.classList.add("stagger-item");
+      item.style.setProperty("--stagger", String(index));
+    });
+  });
+
+  // Subtle mouse-tracking radial spotlight on cards (desktop fine pointers only)
+  if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    const spotlightTargets = document.querySelectorAll(
+      ".skill-card, .timeline-card, .cred-card, .contact-row, .about-panel, .hero-card"
+    );
+    spotlightTargets.forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
 
   if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.04, rootMargin: "0px 0px -24px 0px" }
-    );
+    if (prefersReducedMotion) {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.04, rootMargin: "0px 0px -24px 0px" }
+      );
 
-    revealEls.forEach((el) => revealObserver.observe(el));
+      revealEls.forEach((el) => revealObserver.observe(el));
+    }
 
     const navObserver = new IntersectionObserver(
       (entries) => {
