@@ -97,8 +97,10 @@
      Skill Category Filtering & Skill Tag Stagger
      ======================================================================== */
   const filterButtons = document.querySelectorAll(".filter-btn");
+  const skillsViewport = document.getElementById("skills-viewport");
   const skillsGrid = document.getElementById("skills-grid");
   const skillCards = document.querySelectorAll(".skill-card");
+  const originalSkillCards = Array.from(skillCards);
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let skillsGridObserver = null;
   let skillsSequenceTimer = null;
@@ -110,10 +112,17 @@
       skillsSequenceTimer = null;
     }
     skillsSequenceToken += 1;
-    skillCards.forEach((card) => card.classList.remove("is-card-typing"));
+    if (skillsGrid) {
+      skillsGrid.style.transition = "";
+      skillsGrid.style.transform = "translateX(0)";
+    }
   }
 
   function setCardTagsState(card, showAll) {
+    const tagList = card.querySelector(".tag-list");
+    if (tagList && showAll) {
+      tagList.style.minHeight = "";
+    }
     card.querySelectorAll(".tag").forEach((tag) => {
       const fullText = tag.dataset.fullText || tag.textContent.trim();
       tag.classList.remove("is-tag-waiting", "is-tag-typing", "is-tag-typed");
@@ -127,22 +136,29 @@
     });
   }
 
-  function startSkillsSequence(cards, initialDelay = 340) {
+  function startSkillsTrain(cards, initialDelay = 360) {
     cancelSkillsSequence();
-    const activeCards = Array.from(cards);
-    if (!activeCards.length) return;
+    const visibleCards = Array.from(cards);
+    if (!visibleCards.length || !skillsGrid) return;
+
+    const isSingle = visibleCards.length === 1;
+    skillsGrid.classList.toggle("skills-grid--single", isSingle);
+    if (skillsViewport) {
+      skillsViewport.classList.toggle("skills-viewport--single", isSingle);
+    }
+
+    originalSkillCards.forEach((c) => c.classList.remove("is-card-active"));
+    visibleCards[0].classList.add("is-card-active");
 
     if (prefersReducedMotion) {
-      activeCards.forEach((card) => setCardTagsState(card, true));
+      visibleCards.forEach((card) => setCardTagsState(card, true));
       return;
     }
 
     const token = skillsSequenceToken;
-    activeCards.forEach((card) => setCardTagsState(card, false));
-
-    let cardIdx = 0;
-    let tagIdx = 0;
-    let charIdx = 0;
+    visibleCards.forEach((card, idx) => {
+      setCardTagsState(card, idx !== 0);
+    });
 
     const schedule = (fn, ms) => {
       skillsSequenceTimer = setTimeout(() => {
@@ -151,85 +167,117 @@
       }, ms);
     };
 
-    const restartAll = () => {
-      if (activeCards.some((card) => card.matches(":hover"))) {
-        schedule(restartAll, 300);
-        return;
+    const runActiveCardTyping = () => {
+      const currentVisible = Array.from(skillsGrid.children).filter(
+        (c) => !c.classList.contains("is-hidden")
+      );
+      if (!currentVisible.length) return;
+
+      const activeCard = currentVisible[0];
+      originalSkillCards.forEach((c) => c.classList.remove("is-card-active"));
+      activeCard.classList.add("is-card-active");
+
+      const tagList = activeCard.querySelector(".tag-list");
+      if (tagList && tagList.offsetHeight > 0) {
+        tagList.style.minHeight = `${tagList.offsetHeight}px`;
       }
-      activeCards.forEach((card) => {
-        const tagList = card.querySelector(".tag-list");
-        if (tagList && tagList.offsetHeight > 0) {
-          tagList.style.minHeight = `${tagList.offsetHeight}px`;
+      setCardTagsState(activeCard, false);
+
+      const tags = Array.from(activeCard.querySelectorAll(".tag"));
+      let tagIdx = 0;
+      let charIdx = 0;
+
+      const advanceAfterHover = () => {
+        if (currentVisible.some((c) => c.matches(":hover"))) {
+          schedule(advanceAfterHover, 300);
+          return;
         }
-        card.classList.remove("is-card-typing");
-        setCardTagsState(card, false);
-      });
-      cardIdx = 0;
-      tagIdx = 0;
-      charIdx = 0;
-      schedule(step, 380);
+
+        if (currentVisible.length <= 1) {
+          schedule(runActiveCardTyping, 250);
+          return;
+        }
+
+        const nextCard = currentVisible[1];
+        const stepPx = nextCard.offsetLeft - activeCard.offsetLeft;
+
+        activeCard.classList.add("is-settled");
+        nextCard.classList.add("is-settled");
+        activeCard.classList.remove("is-card-active");
+        nextCard.classList.add("is-card-active");
+
+        if (stepPx > 0) {
+          skillsGrid.style.transition = "transform 720ms cubic-bezier(0.22, 1, 0.36, 1)";
+          skillsGrid.style.transform = `translateX(-${stepPx}px)`;
+        }
+
+        schedule(() => {
+          skillsGrid.style.transition = "none";
+          skillsGrid.appendChild(activeCard);
+          skillsGrid.style.transform = "translateX(0)";
+          void skillsGrid.offsetWidth;
+          skillsGrid.style.transition = "";
+          schedule(runActiveCardTyping, 220);
+        }, 740);
+      };
+
+      const stepType = () => {
+        if (!tags.length || tagIdx >= tags.length) {
+          if (tagList) tagList.style.minHeight = "";
+          schedule(advanceAfterHover, currentVisible.length <= 1 ? 2000 : 1150);
+          return;
+        }
+
+        const tag = tags[tagIdx];
+        const fullText = tag.dataset.fullText || "";
+
+        if (charIdx === 0) {
+          tag.classList.remove("is-tag-waiting", "is-tag-typed");
+          tag.classList.add("is-tag-typing");
+        }
+
+        if (charIdx < fullText.length) {
+          charIdx += 1;
+          tag.textContent = fullText.slice(0, charIdx);
+          const charDelay = fullText.length > 12 ? 42 : 58;
+          schedule(stepType, charDelay);
+        } else {
+          tag.classList.remove("is-tag-typing");
+          tag.classList.add("is-tag-typed");
+          tagIdx += 1;
+          charIdx = 0;
+          if (tagIdx < tags.length) {
+            schedule(stepType, 160);
+          } else {
+            stepType();
+          }
+        }
+      };
+
+      stepType();
     };
 
-    const step = () => {
-      const card = activeCards[cardIdx];
-      const tags = Array.from(card.querySelectorAll(".tag"));
-
-      if (!tags.length || tagIdx >= tags.length) {
-        card.classList.remove("is-card-typing");
-        const tagList = card.querySelector(".tag-list");
-        if (tagList) tagList.style.minHeight = "";
-        cardIdx += 1;
-        tagIdx = 0;
-        charIdx = 0;
-
-        if (cardIdx < activeCards.length) {
-          schedule(step, 340);
-        } else {
-          schedule(restartAll, 2400);
-        }
-        return;
-      }
-
-      card.classList.add("is-card-typing");
-      const tag = tags[tagIdx];
-      const fullText = tag.dataset.fullText || "";
-
-      if (charIdx === 0) {
-        tag.classList.remove("is-tag-waiting", "is-tag-typed");
-        tag.classList.add("is-tag-typing");
-      }
-
-      if (charIdx < fullText.length) {
-        charIdx += 1;
-        tag.textContent = fullText.slice(0, charIdx);
-        const charDelay = fullText.length > 12 ? 42 : 58;
-        schedule(step, charDelay);
-      } else {
-        tag.classList.remove("is-tag-typing");
-        tag.classList.add("is-tag-typed");
-        tagIdx += 1;
-        charIdx = 0;
-        if (tagIdx < tags.length) {
-          schedule(step, 160);
-        } else {
-          step();
-        }
-      }
-    };
-
-    schedule(step, initialDelay);
+    schedule(runActiveCardTyping, initialDelay);
   }
 
-  skillCards.forEach((card, cardIdx) => {
+  originalSkillCards.forEach((card, cardIdx) => {
     card.dataset.cardIdx = String(cardIdx);
     card.style.setProperty("--appear-i", String(cardIdx));
+    card.addEventListener("transitionend", (e) => {
+      if (e.target === card && e.propertyName === "transform" && card.classList.contains("is-visible")) {
+        card.classList.add("is-settled");
+      }
+    });
     card.querySelectorAll(".tag").forEach((tag) => {
       const fullText = tag.textContent.trim();
       tag.dataset.fullText = fullText;
       tag.setAttribute("aria-label", fullText);
     });
-    if (!prefersReducedMotion && "IntersectionObserver" in window) {
-      setCardTagsState(card, false);
+    if (cardIdx === 0) {
+      card.classList.add("is-card-active");
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        setCardTagsState(card, false);
+      }
     }
   });
 
@@ -237,16 +285,19 @@
     btn.addEventListener("click", () => {
       const filter = btn.getAttribute("data-filter");
       filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
+      cancelSkillsSequence();
+
       if (skillsGrid) {
         if (skillsGridObserver) skillsGridObserver.unobserve(skillsGrid);
         skillsGrid.classList.add("is-visible");
+        originalSkillCards.forEach((card) => skillsGrid.appendChild(card));
       }
 
       const visibleCards = [];
-      skillCards.forEach((card) => {
+      originalSkillCards.forEach((card) => {
         const category = card.getAttribute("data-category");
         const visible = filter === "all" || category === filter;
-        card.classList.remove("is-visible");
+        card.classList.remove("is-visible", "is-settled");
         card.classList.toggle("is-hidden", !visible);
 
         if (visible) {
@@ -255,13 +306,11 @@
           if (!prefersReducedMotion) void card.offsetWidth;
           card.classList.add("is-visible");
         } else {
-          const tagList = card.querySelector(".tag-list");
-          if (tagList) tagList.style.minHeight = "";
           setCardTagsState(card, true);
         }
       });
 
-      startSkillsSequence(visibleCards, 260);
+      startSkillsTrain(visibleCards, 260);
     });
   });
 
@@ -645,12 +694,12 @@
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
               skillsGrid.classList.add("is-visible");
-              const visibleCards = Array.from(skillCards).filter((c) => !c.classList.contains("is-hidden"));
+              const visibleCards = originalSkillCards.filter((c) => !c.classList.contains("is-hidden"));
               visibleCards.forEach((card, idx) => {
                 card.style.setProperty("--appear-i", String(idx));
                 card.classList.add("is-visible");
               });
-              startSkillsSequence(visibleCards, 340);
+              startSkillsTrain(visibleCards, 360);
               skillsGridObserver.unobserve(skillsGrid);
             });
           },

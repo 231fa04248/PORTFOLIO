@@ -707,10 +707,30 @@ button {
   box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
 }
 
+.skills-viewport {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1rem 1.75rem;
+  margin-inline: -1rem;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 91%, transparent 100%);
+}
+
+.skills-viewport.skills-viewport--single {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 .skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.1rem;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 1.25rem;
+  will-change: transform;
+}
+
+.skills-grid.skills-grid--single {
+  justify-content: center;
 }
 
 .skills-grid.reveal {
@@ -720,6 +740,7 @@ button {
 }
 
 .skill-card {
+  flex: 0 0 clamp(270px, 28vw, 330px);
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -728,21 +749,33 @@ button {
   flex-direction: column;
   gap: 0.85rem;
   overflow: hidden;
+  opacity: 0.62;
+  transform: scale(0.9);
   transition:
-    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease,
     border-color var(--transition),
     background-color var(--transition),
     box-shadow var(--transition);
 }
 
+.skills-grid--single .skill-card {
+  flex: 0 1 460px;
+}
+
 .skill-card:not(.is-visible) {
   opacity: 0;
-  transform: translateY(32px) scale(0.94);
+  transform: translateY(28px) scale(0.84);
   pointer-events: none;
 }
 
 .skill-card.is-visible {
-  animation: skillCardOneByOne 500ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--appear-i, 0) * 180ms) backwards;
+  transition-delay: calc(var(--appear-i, 0) * 120ms);
+}
+
+.skill-card.is-visible.is-settled,
+.skill-card.is-visible:hover {
+  transition-delay: 0ms;
 }
 
 .skill-card::before {
@@ -755,20 +788,39 @@ button {
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 
-.skill-card.is-card-typing {
-  border-color: rgba(16, 185, 129, 0.36);
-  box-shadow: var(--shadow-sm), 0 0 18px rgba(16, 185, 129, 0.08);
+.skill-card.is-visible.is-card-active {
+  opacity: 1;
+  transform: scale(1.06);
+  z-index: 3;
+  border-color: rgba(16, 185, 129, 0.55);
+  background: var(--bg-card-hover);
+  box-shadow: var(--shadow-lg), 0 0 28px rgba(16, 185, 129, 0.16);
+}
+
+.skill-card.is-visible.is-card-active::before {
+  transform: scaleX(1);
+}
+
+.skill-card.is-visible.is-card-active .skill-icon {
+  transform: scale(1.08);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
 }
 
 .skill-card:hover {
-  transform: translateY(-6px);
+  opacity: 1;
+  transform: scale(0.95) translateY(-4px);
   border-color: rgba(16, 185, 129, 0.45);
   background: var(--bg-card-hover);
   box-shadow: var(--shadow-md), 0 0 24px rgba(16, 185, 129, 0.12);
+}
+
+.skill-card.is-visible.is-card-active:hover {
+  transform: scale(1.07) translateY(-4px);
 }
 
 .skill-card:hover::before {
@@ -1862,11 +1914,6 @@ button {
   50% { opacity: 1; transform: translateX(3px); }
 }
 
-@keyframes skillCardOneByOne {
-  from { opacity: 0; transform: translateY(36px) scale(0.94); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @keyframes tagWaveIn {
   from { opacity: 0; transform: translateY(6px) scale(0.92); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1909,6 +1956,19 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .skills-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow: visible;
+  }
+  .skills-grid {
+    flex-wrap: wrap;
+  }
+  .skill-card,
+  .skill-card.is-visible.is-card-active {
+    transform: none;
+    opacity: 1;
+  }
   .reveal,
   .stagger-item,
   .skill-card:not(.is-visible),
@@ -1960,11 +2020,23 @@ button {
     padding: 3.25rem 0;
   }
 
-  .skills-grid,
   .modal-grid,
   .mini-split,
   .hud-grid {
     grid-template-columns: 1fr;
+  }
+
+  .skills-viewport {
+    padding: 1.35rem 0.75rem 1.5rem;
+    margin-inline: -0.75rem;
+  }
+
+  .skill-card {
+    flex: 0 0 min(80vw, 310px);
+  }
+
+  .skills-grid--single .skill-card {
+    flex: 1 1 100%;
   }
 
   .prob-row {
