@@ -380,7 +380,6 @@
       "Computer Science Student",
       "Machine Learning Developer",
       "Deep Learning Developer",
-      "MERN Stack Developer",
       "Full-Stack Developer"
     ];
     let roleIdx = 0;
