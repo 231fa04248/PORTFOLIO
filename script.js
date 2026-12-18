@@ -645,8 +645,7 @@
       "Full-Stack Developer",
       "Web Developer",
       "Python Developer",
-      "Machine Learning Developer",
-      "Deep Learning Developer"
+      "AI/ML Developer"
     ];
     let roleIdx = 0;
     let charIdx = roles[0].length;
