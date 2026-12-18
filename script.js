@@ -643,6 +643,7 @@
     const roles = [
       "Computer Science Student",
       "Full-Stack Developer",
+      "Web Developer",
       "Python Developer",
       "Machine Learning Developer",
       "Deep Learning Developer"
